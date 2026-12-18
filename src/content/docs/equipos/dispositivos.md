@@ -39,7 +39,7 @@ Las credenciales SSH no están en Zabbix. Si no elige una para todos, los equipo
 | --- | --- |
 | Nombre | Identificador único (por ejemplo el hostname). |
 | IP / hostname | Dirección de gestión. Debe ser la misma desde la que el equipo envía syslog. |
-| Fabricante / sistema operativo | Perfil de la plataforma (133 opciones agrupadas por fabricante). Define los comandos que se usan. |
+| Fabricante / sistema operativo | Perfil de la plataforma (134 opciones agrupadas por fabricante). Define los comandos que se usan. |
 | Protocolo y puerto | SSH (22) o Telnet (23). Telnet solo en plataformas que lo admiten. |
 | Credencial y grupo | Perfil de usuario/contraseña y grupo del equipo. Puede crear un grupo nuevo desde aquí mismo con «…o crear un grupo nuevo». También se administran en **Dispositivos → Grupos**. |
 | Nodo | Lugar del equipo (torre, sucursal, centro de datos). Se elige de la lista o con «+ Crear nodo nuevo…». Ver [Nodos](/observar/analisis/#nodos). |
@@ -58,6 +58,23 @@ Reúne todo sobre un equipo en pestañas: **Resumen** (inventario, línea base, 
 **Equipo desactivado.** En lugar de «En línea» dice **Desactivado** y no ofrece Consola, Interfaz web ni Respaldar ahora: el equipo está aislado y OpenNCCM no se conecta con él. Un administrador lo vuelve a activar con **Activar**, en la propia ficha. En la lista de Dispositivos, al marcar varios equipos, **Activar** y **Desactivar** lo hacen con todos a la vez (solo administradores; queda en Auditoría). **Eliminar…**, en la misma barra, borra los equipos marcados (uno o varios) con sus versiones, resultados y eventos: hay que escribir ELIMINAR para confirmar y no se puede deshacer.
 
 **Ping desde la lista.** Al pasar el puntero sobre un equipo, junto a Consola, Interfaz web y Respaldar ahora está **Ping**: el servidor de OpenNCCM le envía tres paquetes y una ventanita dice si **Responde** o **No responde**, con la pérdida y el tiempo medio. Está también cuando el equipo tiene error de respaldo, para ver de un clic si sigue en la red.
+
+### Salud del equipo
+
+Desde la 2.46, cada respaldo lee también, con órdenes de solo lectura, cuánto tiempo lleva encendido el equipo, el uso de CPU, el uso del disco o la flash y la temperatura. La pestaña **Resumen** lo muestra en la tarjeta **Salud**, junto con las fuentes y los ventiladores de la [parte de atrás](#parte-de-atrás-fuentes-y-ventiladores) («2 bien», o cuáles fallan). Un valor por encima del límite sale en rojo.
+
+![Tarjeta «Salud» en la ficha de un equipo: encendido, CPU, disco, temperatura, fuentes y ventiladores.](../../../assets/manual/salud-ficha.png)
+
+Se lee en MikroTik, Cisco IOS, IOS-XE y NX-OS, Junos, Huawei, Extreme EXOS, FortiGate, Linux, pfSense y OPNsense, airOS, EdgeRouter, VyOS y FastPath. No todos los equipos dan todos los datos: la tarjeta muestra lo que el equipo informa.
+
+La campana avisa una vez por cambio, no en cada respaldo:
+
+-   **Reinicio:** el equipo lleva encendido menos que en la lectura anterior. Si en el mismo respaldo cambió la versión de firmware, es solo informativo (info); si no, un aviso (warning).
+-   **Disco o flash** por encima del límite: 90 % de fábrica (warning; major desde el 97 %).
+-   **Temperatura** por encima del límite: 80 °C de fábrica (warning).
+-   **Una fuente o un ventilador** que pasa a fallar (major).
+
+El uso de CPU se muestra pero no avisa: una sola lectura en cada respaldo no dice si el equipo está cargado de verdad. Los límites y el interruptor de estos avisos están en [Ajustes → Notificaciones](/administracion/ajustes/#salud-de-los-equipos).
 
 ### Equipos retirados (dañados o reemplazados)
 

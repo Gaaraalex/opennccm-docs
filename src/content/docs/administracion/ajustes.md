@@ -43,9 +43,13 @@ El botón **Soporte profesional** de la barra superior lleva a la [página de so
 | Sección | Opciones |
 | --- | --- |
 | Flujo de cambios | Requiere aprobación o ejecución directa · auto-aprobación · avisar infracciones · versiones a conservar |
-| Notificaciones | Severidad mínima · SMTP · destinatarios · webhook · Telegram · notificación de prueba |
+| Notificaciones | Severidad mínima · salud de los equipos · SMTP · destinatarios · webhook · Telegram · notificación de prueba |
 | Fin de vida (Cisco EoX) | Client ID y Secret para fechas de ciclo de vida |
 | Recuperación ante desastres | Copias a conservar · servidor SFTP remoto (servidor, puerto, usuario, contraseña, carpeta) |
 | Actualizaciones | Buscar versiones nuevas cada día y avisar a los administradores |
 
 Las contraseñas de SMTP, de la API de Cisco y del SFTP se guardan cifradas y no se muestran: el formulario indica «(guardada)».
+
+## Salud de los equipos
+
+En **Ajustes → Notificaciones**, **Avisar de la salud de los equipos** (encendido de fábrica) crea una alarma cuando un equipo se reinicia, cuando el disco o la temperatura pasan el límite y cuando una fuente o un ventilador empieza a fallar. Los límites: **Disco o flash: avisar desde** (90 % de fábrica, de 50 a 99) y **Temperatura: avisar desde** (80 °C de fábrica, de 40 a 120). Apagado, la [tarjeta Salud](/equipos/dispositivos/#salud-del-equipo) de cada equipo se sigue viendo.

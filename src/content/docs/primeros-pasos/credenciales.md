@@ -26,3 +26,27 @@ En la misma página cree los **grupos** de dispositivos (sede, función o client
 ![Credenciales con su estado.](../../../assets/manual/25-credenciales.png)
 
 ![Grupos de dispositivos.](../../../assets/manual/25b-grupos.png)
+
+## Cambiar la contraseña en los equipos
+
+Desde la 2.46, cada credencial que usa algún equipo tiene **Cambiar en los equipos**: cambia la clave de su usuario en todos los equipos que usan esa credencial. La página lista esos equipos, si su tipo está soportado y si se cambia: los desactivados y los de un tipo todavía no soportado no se tocan.
+
+:::caution[Pruébelo primero en un equipo de pruebas]
+La función es nueva y no se probó con todos los equipos. Se comprobó en MikroTik RouterOS reales; en Cisco IOS/IOS-XE, Junos y Huawei, solo con equipos simulados, y cada modelo o versión de firmware puede responder distinto. La página lo avisa y hay que marcar **Leí el aviso…** antes de usarla. Pruébela primero con una credencial de un equipo de laboratorio o de pruebas antes de usarla en equipos en producción.
+:::
+
+![Cambiar la contraseña de una credencial en sus equipos, con el aviso que hay que aceptar.](../../../assets/manual/credenciales-cambiar.png)
+
+Escriba la clave nueva dos veces o use **Generar una segura**. Debe tener de 12 a 64 caracteres, con minúsculas, mayúsculas y números; se pueden usar `. _ @ % + = * : , -` (sin espacios, comillas ni «?», que algunos equipos no aceptan). Marque la confirmación y pulse **Cambiar en N equipos**. En cada equipo, OpenNCCM:
+
+1.  entra con la clave actual y deja esa sesión abierta;
+2.  pone la clave nueva al usuario y la guarda en el equipo;
+3.  abre una conexión nueva con la clave nueva para comprobar que entra;
+4.  si no entra, vuelve a poner la anterior con la sesión que quedó abierta: el equipo nunca queda sin acceso.
+
+Cada equipo dice **Cambiada y comprobada**, **No se cambió (volvió la anterior)**, **Falló** (con el motivo) o **No se toca**. Al terminar:
+
+-   si cambiaron todos, la credencial queda con la clave nueva;
+-   si no, los que cambiaron pasan a una credencial nueva (el nombre de la anterior y la fecha) con la clave nueva, y los demás siguen en la credencial de siempre, con la clave anterior.
+
+La clave nueva queda guardada en la credencial y se puede ver después con **Ver**. Nunca se escribe en Auditoría, en los avisos ni en la pantalla del avance: Auditoría y la campana dicen quién lo hizo, en cuántos equipos y cuántos fallaron. Hace falta ser administrador y tener permiso para ver las credenciales y para enviar configuraciones a los equipos. Hay un solo cambio de contraseñas a la vez.

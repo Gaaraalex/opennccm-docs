@@ -1,8 +1,8 @@
 // Datos del sitio: versión documentada, textos de la interfaz en los dos idiomas y el curso en video.
 
-export const VERSION = '2.45';
-export const VERSIONES = [{ v: '2.45', actual: true }];
-export const FECHA = { es: '24 nov 2026', en: 'Nov 24, 2026' };
+export const VERSION = '2.46';
+export const VERSIONES = [{ v: '2.46', actual: true }];
+export const FECHA = { es: '18 dic 2026', en: 'Dec 18, 2026' };
 
 export const WEB = 'https://opennccm.com';
 export const REPO = 'https://github.com/Gaaraalex/opennccm';

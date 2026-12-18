@@ -43,9 +43,13 @@ The top-bar **Professional support** button opens the [paid support page](https:
 | Section | Options |
 | --- | --- |
 | Change workflow | Requires approval or direct execution · self-approval · report violations · versions to keep |
-| Notifications | Minimum severity · SMTP · recipients · webhook · Telegram · test notification |
+| Notifications | Minimum severity · device health · SMTP · recipients · webhook · Telegram · test notification |
 | End of life (Cisco EoX) | Client ID and Secret for lifecycle dates |
 | Disaster recovery | Backups to keep · remote SFTP server (server, port, user, password, folder) |
 | Updates | Check for new versions every day and notify administrators |
 
 SMTP, Cisco API and SFTP passwords are stored encrypted and not shown: the form says "(saved)".
+
+## Device health
+
+In **Settings → Notifications**, **Alert on device health** (on by default) creates an alarm when a device reboots, when disk or temperature go over the limit and when a power supply or fan starts failing. The limits: **Disk or flash: alert from** (90 % by default, 50 to 99) and **Temperature: alert from** (80 °C by default, 40 to 120). When it is off, the [Health card](/en/equipos/dispositivos/#device-health) of each device is still shown.
