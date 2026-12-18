@@ -8,9 +8,9 @@ Everything relevant generates an **event** with a color-coded severity:
 | Severity | Examples |
 | --- | --- |
 | **critical** | Automatic rollback, critical vulnerability, recovery backup failure |
-| **major** | Failed backup, critical compliance violation, failed request |
-| **warning** | Configuration change, startup/running conflict, baseline drift, violations |
-| **info** | Syslog received, request pending or executed, backups created |
+| **major** | Failed backup, critical compliance violation, failed request, failing power supply or fan |
+| **warning** | Configuration change, startup/running conflict, baseline drift, violations, reboot, disk or temperature over the limit ([health](/en/equipos/dispositivos/#device-health)) |
+| **info** | Syslog received, request pending or executed, backups created, added from the map |
 
 **Alarms** opens on **Unacknowledged** (or **All**), with chips per severity and their count. Each alarm shows the device and how long ago it happened (the full detail appears on hover), with **Open device** and **Acknowledge**; you can also acknowledge them all (with **Undo** in the notice). Those with a severity equal to or above the one set in Settings are sent by email, webhook (Teams, Slack…) and/or Telegram.
 

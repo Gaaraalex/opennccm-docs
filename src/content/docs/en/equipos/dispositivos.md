@@ -39,7 +39,7 @@ SSH credentials are not in Zabbix. If you do not choose one for all, the devices
 | --- | --- |
 | Name | Unique identifier (for example the hostname). |
 | IP / hostname | Management address. It must be the same one the device sends syslog from. |
-| Vendor / operating system | Platform profile (133 options grouped by vendor). It defines the commands used. |
+| Vendor / operating system | Platform profile (134 options grouped by vendor). It defines the commands used. |
 | Protocol and port | SSH (22) or Telnet (23). Telnet only on platforms that support it. |
 | Credential and group | User/password profile and the device's group. You can create a new group right here with "…or create a new group". They are also managed in **Devices → Groups**. |
 | Node | The device's place (tower, branch, data center). Pick it from the list or with "+ Create new node…". See [Nodes](/en/observar/analisis/#nodes). |
@@ -58,6 +58,23 @@ It brings together everything about a device in tabs: **Summary** (inventory, ba
 **Disabled device.** Instead of "Online" it says **Disabled** and does not offer Console, Web interface or Back up now: the device is isolated and OpenNCCM does not connect to it. An administrator enables it again with **Enable**, on the device page itself. In the Devices list, when you tick several devices, **Enable** and **Disable** act on all of them at once (administrators only; it is logged in Audit). **Delete…**, in the same bar, deletes the ticked devices (one or several) with their versions, results and events: you have to type DELETE to confirm, and it cannot be undone.
 
 **Ping from the list.** When you hover over a device, next to Console, Web interface and Back up now there is **Ping**: the OpenNCCM server sends it three packets and a small window says whether it **Replies** or gives **No reply**, with the loss and the average time. It is also there when the device has a backup error, to see with one click whether it is still on the network.
+
+### Device health
+
+Since 2.46, each backup also reads, with read-only commands, how long the device has been up, CPU use, disk or flash use and temperature. The **Summary** tab shows it in the **Health** card, together with the power supplies and fans from the [back view](#back-view-power-supplies-and-fans) ("2 OK", or which ones are failing). A value over the limit is shown in red.
+
+![The "Health" card on a device page: uptime, CPU, disk, temperature, power supplies and fans.](../../../../assets/manual/salud-ficha.png)
+
+It is read on MikroTik, Cisco IOS, IOS-XE and NX-OS, Junos, Huawei, Extreme EXOS, FortiGate, Linux, pfSense and OPNsense, airOS, EdgeRouter, VyOS and FastPath. Not every device gives every value: the card shows what the device reports.
+
+The bell alerts once per change, not on every backup:
+
+-   **Reboot:** the device has been up for less time than at the previous reading. If the firmware version changed in the same backup, it is informational only (info); otherwise, a warning.
+-   **Disk or flash** over the limit: 90 % by default (warning; major from 97 %).
+-   **Temperature** over the limit: 80 °C by default (warning).
+-   **A power supply or fan** that starts failing (major).
+
+CPU use is shown but does not alert: a single reading per backup does not tell whether the device is really loaded. The limits and the switch for these alerts are in [Settings → Notifications](/en/administracion/ajustes/#device-health).
 
 ### Retired devices (damaged or replaced)
 

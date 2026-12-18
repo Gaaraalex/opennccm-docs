@@ -8,9 +8,9 @@ Todo lo relevante genera un **evento** con severidad por color:
 | Severidad | Ejemplos |
 | --- | --- |
 | **critical** | Reversión automática, vulnerabilidad crítica, fallo de copia de recuperación |
-| **major** | Respaldo fallido, infracción de cumplimiento crítica, solicitud fallida |
-| **warning** | Cambio de configuración, conflicto startup/running, desviación de línea base, infracciones |
-| **info** | Syslog recibido, solicitud pendiente o ejecutada, copias creadas |
+| **major** | Respaldo fallido, infracción de cumplimiento crítica, solicitud fallida, fuente o ventilador que falla |
+| **warning** | Cambio de configuración, conflicto startup/running, desviación de línea base, infracciones, reinicio, disco o temperatura por encima del límite ([salud](/equipos/dispositivos/#salud-del-equipo)) |
+| **info** | Syslog recibido, solicitud pendiente o ejecutada, copias creadas, alta desde el mapa |
 
 **Alarmas** se abre en **Sin reconocer** (o **Todas**), con chips por severidad y su recuento. Cada alarma muestra el equipo y hace cuánto ocurrió (el detalle completo aparece al pasar el ratón), con **Abrir equipo** y **Reconocer**; también se pueden reconocer todas (con **Deshacer** en el aviso). Las de severidad igual o mayor a la configurada en Ajustes se envían por correo, webhook (Teams, Slack…) y/o Telegram.
 

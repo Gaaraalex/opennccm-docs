@@ -17,7 +17,7 @@ Each report is a card with **View** (on screen, with a period of 7, 30, 90 days 
 | Licenses about to expire | Each device's license services (today, the WatchGuard feature key) that expire in the next 90 days or already expired, most urgent first |
 | Unused ports | Switch access ports without link for more than 30, 60 or 90 days ([see below](#unused-ports)) |
 | Network document | PDF or Word with what OpenNCCM knows about the network. Since 2.45 it is part of [Professional reports](/en/pro/informes/) ([see below](#network-document)) |
-| Map devices | The devices seen on the map (LLDP/CDP/MNDP and RoMON neighbors) checked against Devices: which ones are already added and backed up and which are not ([see below](#map-devices)) |
+| Map devices | The devices seen on the map (LLDP/CDP/MNDP and RoMON neighbors) checked against Devices: which ones are already added and backed up and which are not, with the automatic add of the missing ones ([see below](#map-devices)) |
 | Change requests | Who asked, who approved and the result |
 | User audit | Sign-ins and actions (administrators only) |
 
@@ -29,7 +29,31 @@ CSV column headers stay in Spanish so integrations keep working.
 
 ## Map devices
 
-**Reports → Map devices** tells you, for each device that appears on the [network map](/en/observar/analisis/), whether it is **not added**, **added and backed up**, **added with the last backup failed** or **added with no backup yet**, and from which device and port it is seen. It shows no IP or MAC: for the missing ones, type the IP on the page and use **Add** (it opens the new-device form with the name and IP), or download the **fillable PDF**, which has a field to type each one's IP on the PC (or print it and write it by hand).
+**Reports → Map devices** tells you, for each device that appears on the [network map](/en/observar/analisis/), whether it is **not added**, **added and backed up**, **added with the last backup failed** or **added with no backup yet**, and from which device and port it is seen. It shows no IP or MAC. The missing ones are added [automatically](#automatic-add) or manually: type the IP on the page and use **Add** (it opens the new-device form with the name and IP), or download the **fillable PDF**, which has a field to type each one's IP on the PC (or print it and write it by hand).
+
+### Automatic add
+
+Since 2.46, the ones not added yet that have a known IP (the one they announced over LLDP, CDP or MNDP) can be added automatically. Next to the IP they say **Added automatically** and have a checkbox. Select them (or use **Select all with a known IP**), choose a group for the new ones if you want and click **Add the selected ones**. On each one, OpenNCCM:
+
+1.  logs in through the IP it announced on the map, over SSH (or Telnet, if the device type supports it and has no SSH);
+2.  tries the saved credentials, from the one used by the most devices to the least. It tries at most 5 and stops at the first one that works, so accounts are not locked;
+3.  recognizes the device type from what it announces (platform or model) or, if that is not enough, with SSH detection;
+4.  adds it to Devices (with the name of its prompt, if it announced no name) and takes its first backup, which schedules the next ones like any new device.
+
+Read only: nothing is changed on the device. Devices without a known IP are added manually by typing the IP.
+
+![Map devices: four devices selected for "Add the selected ones".](../../../../assets/manual/mapinv-marcados.png)
+
+While it runs, the page shows each device: queued, trying, **Added** (with a link to its page), **Added, backup failed**, **Already there** (a device with that IP is already in Devices) or **Not added**, with the reason:
+
+-   no SSH response;
+-   none of the saved credentials logged in;
+-   it logged in, but the device type was not recognized: add it manually and choose the type;
+-   it is a MikroTik SwitchOS, which has no SSH: add it manually and it is backed up over HTTP.
+
+![Result of the automatic add: two added and two that could not be added, each with its reason.](../../../../assets/manual/mapinv-resultado.png)
+
+Only administrators can use it, and only one automatic add runs at a time. Each added device is recorded in [Audit](/en/administracion/auditoria/) and, when it finishes, an informational **Added from the map** alarm says how many were added and how many were not. On the [network map](/en/observar/analisis/#network-map), each neighbor not in OpenNCCM also has **Add automatically**, which does the same for that one device.
 
 ## Unused ports
 
